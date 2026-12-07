@@ -2,6 +2,10 @@
 
 This file is used to list changes made in each version of the osl-mattermost cookbook.
 
+2.1.0 (2026-12-07)
+------------------
+- Keep Mattermost Calls public once Docker ports are OSL-only
+
 2.0.4 (2026-11-13)
 ------------------
 - chef 19 update
