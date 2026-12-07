@@ -10,6 +10,7 @@ version           '2.0.4'
 
 depends 'ark'
 depends 'osl-acme'
+depends 'osl-firewall', '>= 1.32.0'
 depends 'osl-docker'
 depends 'osl-git'
 depends 'osl-nginx'
