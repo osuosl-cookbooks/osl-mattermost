@@ -3,7 +3,7 @@ require_relative '../../spec_helper'
 describe 'mattermost_test::default' do
   platform 'almalinux'
   cached(:subject) { chef_run }
-  step_into :osl_mattermost
+  step_into :osl_mattermost, :osl_firewall_docker
 
   before do
     stub_data_bag_item('nginx', 'dhparam').and_return(
@@ -58,7 +58,17 @@ describe 'mattermost_test::default' do
       notify('nginx_service[osuosl]').to(:restart).immediately
   end
 
-  it { is_expected.to accept_osl_firewall_docker('osl-docker').with(public_ports: %w(8443/tcp 8443/udp)) }
+  # Unified mode converges osl-docker as soon as it loads, so the ports must come first
+  it do
+    first = chef_run.find_resources(:osl_firewall_docker).first
+    expect(first.public_ports).to eq %w(8443/tcp 8443/udp)
+  end
+
+  %w(ipv4 ipv6).each do |v|
+    %w(tcp udp).each do |proto|
+      it { is_expected.to create_iptables_rule("#{v} docker_user public 8443/#{proto}") }
+    end
+  end
 
   it { is_expected.to install_package %w(rsync tar) }
 
@@ -66,7 +76,9 @@ describe 'mattermost_test::default' do
     cached(:subject) { chef_run }
     override_attributes['mattermost_test'] = { 'public_ports' => %w(8443/udp) }
 
-    it { is_expected.to accept_osl_firewall_docker('osl-docker').with(public_ports: %w(8443/udp)) }
+    it { expect(chef_run.find_resources(:osl_firewall_docker).first.public_ports).to eq %w(8443/udp) }
+    it { is_expected.to create_iptables_rule('ipv4 docker_user public 8443/udp') }
+    it { is_expected.to_not create_iptables_rule('ipv4 docker_user public 8443/tcp') }
   end
 
   it do
