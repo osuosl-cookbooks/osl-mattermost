@@ -2,6 +2,10 @@
 
 This file is used to list changes made in each version of the osl-mattermost cookbook.
 
+2.1.1 (2026-12-07)
+------------------
+- Set Mattermost's public ports before osl-docker converges
+
 2.1.0 (2026-12-07)
 ------------------
 - Keep Mattermost Calls public once Docker ports are OSL-only
