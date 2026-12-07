@@ -34,7 +34,7 @@ Creates a Mattermost deployment backed by an external PostgreSQL database, using
 - `edition` (String, default: `team`): Mattermost edition (`team` or `enterprise`).
 - `version` (String, default: `10.11`): Mattermost image tag.
 - `mmctl_version` (String, default: `10.11.8`): `mmctl` CLI version to install.
-- `public_ports` (Array, default: `%w(8443/tcp 8443/udp)`): Docker-published ports reachable from outside OSL (Mattermost Calls). All other published ports are OSL-only, and the app port 8065 is bound to `127.0.0.1` behind nginx.
+- `public_ports` (Array, default: `%w(8443/tcp 8443/udp)`): Docker-published ports reachable from outside OSL (Mattermost Calls). All other published ports are OSL-only, and the app port 8065 is bound to `127.0.0.1` behind nginx. The container always publishes `CALLS_PORT` (8443) from the template, so this property only controls which published ports are public. It is applied to the `osl-docker` firewall resource when `osl-docker` is loaded inside the action, which is the case for the one host that uses this resource today.
 - `timezone` (String, default: `UTC`): Container timezone.
 
 ## Recipes

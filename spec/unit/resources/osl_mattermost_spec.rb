@@ -62,6 +62,13 @@ describe 'mattermost_test::default' do
 
   it { is_expected.to install_package %w(rsync tar) }
 
+  context 'with public_ports set' do
+    cached(:subject) { chef_run }
+    override_attributes['mattermost_test'] = { 'public_ports' => %w(8443/udp) }
+
+    it { is_expected.to accept_osl_firewall_docker('osl-docker').with(public_ports: %w(8443/udp)) }
+  end
+
   it do
     is_expected.to cherry_pick_ark('mmctl').with(
       url: 'https://releases.mattermost.com/10.11.8/mattermost-10.11.8-linux-amd64.tar.gz',

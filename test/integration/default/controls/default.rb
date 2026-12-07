@@ -15,11 +15,10 @@ control 'default' do
     its('addresses') { should eq %w(127.0.0.1) }
   end
 
-  %w(tcp udp).each do |proto|
-    describe port 8443 do
-      it { should be_listening }
-      its('protocols') { should include proto }
-    end
+  describe port 8443 do
+    it { should be_listening }
+    its('protocols') { should include 'tcp' }
+    its('protocols') { should include 'udp' }
   end
 
   describe http(
