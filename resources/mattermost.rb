@@ -10,6 +10,7 @@ property :db_password, String, sensitive: true, required: true
 property :db_user, String, required: true
 property :domain, String, name_property: true
 property :edition, String, default: 'team'
+property :public_ports, Array, default: %w(8443/tcp 8443/udp)
 property :mmctl_version, String, default: '10.11.8'
 property :timezone, String, default: 'UTC'
 property :version, String, default: '10.11'
@@ -17,6 +18,13 @@ property :version, String, default: '10.11'
 action :create do
   include_recipe 'osl-git'
   include_recipe 'osl-docker'
+
+  # Docker ports are OSL-only unless listed here; 8065 is bound to localhost
+  ports = new_resource.public_ports
+  edit_resource!(:osl_firewall_docker, 'osl-docker') do
+    public_ports ports
+  end
+
   include_recipe 'osl-nginx'
   include_recipe 'osl-acme'
 

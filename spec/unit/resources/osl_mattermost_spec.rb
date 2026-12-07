@@ -58,6 +58,8 @@ describe 'mattermost_test::default' do
       notify('nginx_service[osuosl]').to(:restart).immediately
   end
 
+  it { is_expected.to accept_osl_firewall_docker('osl-docker').with(public_ports: %w(8443/tcp 8443/udp)) }
+
   it { is_expected.to install_package %w(rsync tar) }
 
   it do

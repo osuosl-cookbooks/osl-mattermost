@@ -2,7 +2,7 @@
 services:
   mattermost:
     ports:
-      - ${APP_PORT}:8065
+      - 127.0.0.1:${APP_PORT}:8065
       - ${CALLS_PORT}:${CALLS_PORT}/udp
       - ${CALLS_PORT}:${CALLS_PORT}/tcp
     image: mattermost/${MATTERMOST_IMAGE}:${MATTERMOST_IMAGE_TAG}
