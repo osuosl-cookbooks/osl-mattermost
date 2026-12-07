@@ -17,13 +17,15 @@ property :version, String, default: '10.11'
 
 action :create do
   include_recipe 'osl-git'
-  include_recipe 'osl-docker'
 
-  # Docker ports are OSL-only unless listed here; 8065 is bound to localhost
+  # Unified mode converges osl-docker at once, so set the ports before it loads.
+  # Docker ports are OSL-only unless listed here; 8065 is bound to localhost.
   ports = new_resource.public_ports
-  edit_resource!(:osl_firewall_docker, 'osl-docker') do
+  osl_firewall_docker 'osl-docker' do
     public_ports ports
   end
+
+  include_recipe 'osl-docker'
 
   include_recipe 'osl-nginx'
   include_recipe 'osl-acme'

@@ -21,6 +21,12 @@ control 'default' do
     its('protocols') { should include 'udp' }
   end
 
+  describe command 'iptables -S DOCKER-USER' do
+    its('stdout') { should match /-p tcp .*--ctorigdstport 8443 -j ACCEPT/ }
+    its('stdout') { should match /-p udp .*--ctorigdstport 8443 -j ACCEPT/ }
+    its('stdout') { should match /--ctstate DNAT -j osl_only/ }
+  end
+
   describe http(
     'http://localhost',
     headers: { 'Host' => 'mm.example.org' }
