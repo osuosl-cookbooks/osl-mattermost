@@ -10,6 +10,17 @@ control 'default' do
     end
   end
 
+  describe port 8065 do
+    it { should be_listening }
+    its('addresses') { should eq %w(127.0.0.1) }
+  end
+
+  describe port 8443 do
+    it { should be_listening }
+    its('protocols') { should include 'tcp' }
+    its('protocols') { should include 'udp' }
+  end
+
   describe http(
     'http://localhost',
     headers: { 'Host' => 'mm.example.org' }
