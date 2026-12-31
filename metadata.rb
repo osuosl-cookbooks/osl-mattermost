@@ -13,6 +13,7 @@ depends 'osl-acme'
 depends 'osl-firewall', '>= 1.32.0'
 depends 'osl-docker'
 depends 'osl-git'
+depends 'logrotate'
 depends 'osl-nginx'
 
 supports 'almalinux', '~> 8.0'

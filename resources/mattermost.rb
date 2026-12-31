@@ -42,6 +42,15 @@ action :create do
     notifies :restart, 'nginx_service[osuosl]', :immediately
   end
 
+  # osl-nginx's rule only covers per-vhost directories
+  logrotate_app 'nginx-mm-tls' do
+    path '/var/log/nginx/mm.tls.log'
+    frequency 'daily'
+    rotate 30
+    options %w(missingok notifempty compress delaycompress)
+    postrotate '[ ! -f /run/nginx.pid ] || kill -USR1 $(cat /run/nginx.pid)'
+  end
+
   directory '/var/www/acme' do
     recursive true
   end
