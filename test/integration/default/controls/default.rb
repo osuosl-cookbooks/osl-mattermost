@@ -63,6 +63,18 @@ control 'default' do
     its('stdout') { should match(/CN ?= ?Pebble Intermediate CA/) }
   end
 
+  describe command "sh -c 'sleep 1 && cat /var/log/nginx/mm.tls.log'" do
+    its('stdout') { should match(/ TLSv1\.[23] \S+ "/) }
+  end
+
+  describe command 'logrotate -d /etc/logrotate.d/nginx-mm-tls' do
+    its('exit_status') { should eq 0 }
+  end
+
+  describe file '/run/nginx.pid' do
+    it { should exist }
+  end
+
   describe file '/etc/pki/tls/mattermost.crt' do
     it { should exist }
     its('mode') { should cmp '0644' }

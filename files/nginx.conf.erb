@@ -13,6 +13,9 @@ upstream backend {
     keepalive 64;
 }
 
+# TLS version and cipher of each request
+log_format mm_tls '$time_local $host $remote_addr $ssl_protocol $ssl_cipher "$http_user_agent"';
+
 # vhosts definitions
 server {
     server_name _;
@@ -30,6 +33,7 @@ server {
 
     # logging
     access_log /var/log/nginx/mm.access.log;
+    access_log /var/log/nginx/mm.tls.log mm_tls;
     error_log /var/log/nginx/mm.error.log warn;
 
     # gzip for performance

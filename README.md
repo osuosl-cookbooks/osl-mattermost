@@ -37,6 +37,12 @@ Creates a Mattermost deployment backed by an external PostgreSQL database, using
 - `public_ports` (Array, default: `%w(8443/tcp 8443/udp)`): Docker-published ports reachable from outside OSL (Mattermost Calls). All other published ports are OSL-only, and the app port 8065 is bound to `127.0.0.1` behind nginx. The container always publishes `CALLS_PORT` (8443) from the template, so this property only controls which published ports are public. It is applied to the `osl-docker` firewall resource when `osl-docker` is loaded inside the action, which is the case for the one host that uses this resource today.
 - `timezone` (String, default: `UTC`): Container timezone.
 
+## TLS logging
+
+`osl_mattermost` logs the time, host, client, TLS version, cipher and User-Agent
+of every HTTPS request to `/var/log/nginx/mm.tls.log`, rotated daily and kept
+for 30 days.
+
 ## Recipes
 
 - `default` — empty placeholder; use the `osl_mattermost` resource instead.

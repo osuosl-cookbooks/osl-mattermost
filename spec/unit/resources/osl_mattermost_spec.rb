@@ -43,6 +43,15 @@ describe 'mattermost_test::default' do
       notify('nginx_service[osuosl]').to(:restart).immediately
   end
 
+  it do
+    is_expected.to enable_logrotate_app('nginx-mm-tls').with(
+      path: '"/var/log/nginx/mm.tls.log"',
+      frequency: 'daily',
+      rotate: 30,
+      postrotate: '[ ! -f /run/nginx.pid ] || kill -USR1 $(cat /run/nginx.pid)'
+    )
+  end
+
   it { is_expected.to create_directory('/var/www/acme').with(recursive: true) }
 
   it do
